@@ -1,0 +1,236 @@
+---
+title: "Challenge Project: Fairness Data"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Your Name"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+::: {.callout-important}
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/cp_fairness.R`. Your words (questions, findings,
+limits) live in the report and the slides. Keep the code chunks here empty:
+on render, each one runs the script's code, so code typed into them is
+ignored. Fix the code in the script.
+:::
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk("scripts/cp_fairness.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+
+## Questions
+
+WRITE: your two or three questions, one sentence each, naming the outcome
+and the groups compared.
+
+1. WRITE:
+2. WRITE:
+
+### Changes from my approved proposal
+
+WRITE: one line for each change, and why; or "None".
+
+## Data
+
+WRITE: where the data come from (cite them in Sources), what one row is,
+and how many rows.
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it: WRITE:
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it: WRITE:
+
+### Data move 3
+
+```{r}
+#| label: move3
+```
+
+What it does and why my question needs it: WRITE:
+
+```{r}
+#| label: prepared
+#| include: false
+```
+
+## Figures
+
+### WRITE: Figure 1 headline (the finding, in one sentence)
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+Grammar line: WRITE:
+
+What it shows: WRITE:
+
+### WRITE: Figure 2 headline
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+Grammar line: WRITE:
+
+What it shows: WRITE:
+
+### WRITE: Figure 3 headline
+
+```{r}
+#| label: fig3
+#| echo: false
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+Grammar line: WRITE:
+
+What it shows: WRITE:
+
+### WRITE: Figure 4 headline
+
+<!-- Figure 4 is optional: delete this section if you don't use it. -->
+
+```{r}
+#| label: fig4
+#| echo: false
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+Grammar line: WRITE:
+
+What it shows: WRITE:
+
+## Integrity audit
+
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig1]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "WRITE: one sentence on the earlier version"
+#|   - "WRITE: one sentence on the final version"
+```
+
+How the change alters what a reader sees: WRITE:
+
+## Path B (only if you chose it)
+
+<!-- Path A? Delete this section. -->
+
+```{r}
+#| label: pathb
+#| echo: false
+```
+
+How my new tool fits the grammar of graphics: WRITE:
+
+## Limits
+
+WRITE: differences, not causes; small groups (with their n); what the data
+can't tell us.
+
+## Why it matters
+
+WRITE: one or two sentences on what your findings mean for the reader.
+
+## Sources
+
+WRITE: APA references for your dataset (Fairlearn and the original source)
+and for any new package (Path B).
+
+## Acknowledgments
+
+WRITE: people who helped (a classmate, a tutor), or "None".
+
+## AI use
+
+WRITE: one public line only: "AI use: I used [tool] to [what for]." or
+"AI use: none." (Your AI log and conversations go in Blackboard, never
+here: project page.)
