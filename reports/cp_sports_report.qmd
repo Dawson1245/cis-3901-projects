@@ -191,6 +191,14 @@ Looking at finishing times across different age groups and genders provides a be
 
 Fay, J., Dykstra, A. J., & Ramler, I. (2023, June 27). *2023 Boston Marathon runners* [Data set]. SCORE Sports Data Repository. https://data.scorenetwork.org/running/boston_marathon_2023.html
 
+Every mapping has a scale: Module 13, session 1 [Lecture slides]. Blackboard.
+
+Many small plots, one comparison: Module 13, session 2 [Lecture slides]. Blackboard.
+
+Graphical excellence and integrity: Module 14, session 1 [Lecture slides]. Blackboard.
+
+From a good plot to a good presentation: Module 14, session 2 [Lecture slides]. Blackboard.
+
 ## Acknowledgments
 
 None.
