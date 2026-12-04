@@ -1,0 +1,200 @@
+---
+title: "Boston Marathon Finishing Times by Age Group and Gender"
+subtitle: "CIS-3901 · Challenge Project"
+author: "Dawson Raynes"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+  
+---
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk("scripts/cp_sports.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence on what the reader should see in
+  YOUR figure.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (project page).
+-->
+
+## Questions
+
+1. How does total finishing time differ across age groups?
+2. How does total finishing time differ between male and female runners?
+
+### Changes from my approved proposal
+
+Added I2 to my first figure and D3 to my second figure by including clearer labels and sample sizes.
+Added a third figure that uses facets to compare finishing times across age groups separately for men and women, allowing me to look at both of my questions together.
+
+## Data
+
+The dataset I am using contains the results of the 2023 Boston Marathon and comes from SCORE. Each row represents one runner, and there are 26,598 rows and 15 columns in the original dataset. All 26,598 rows were retained after preparing the data.
+
+```{r}
+#| label: data
+```
+
+### Data move 1
+
+```{r}
+#| label: move1
+```
+
+What it does and why my question needs it: This checks for and removes any rows that do not have a finishing time recorded, since both of my questions involve comparing finishing times between groups of runners. No rows needed to be removed.
+
+### Data move 2
+
+<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
+
+```{r}
+#| label: move2
+```
+
+What it does and why my question needs it: This puts the age groups in order from youngest to oldest so that it is easier to identify differences in finishing times across the different age groups.
+
+### Data move 3
+
+```{r}
+#| label: move3
+```
+
+What it does and why my question needs it: This creates a new column that uses more descriptive gender labels instead of the abbreviations in the original dataset, making the groups easier for the reader to identify.
+
+```{r}
+#| label: prepared
+#| include: false
+```
+
+## Figures
+
+### Figure 1: Median finishing times increase across age groups
+
+```{r}
+#| label: fig1
+#| echo: false
+#| fig-alt: "Horizontal boxplots showing longer median finishing times across each successive age group."
+```
+
+Grammar line: Data: one row per runner; aesthetics: age group and net finishing time; geom: boxplot; stat: median, quartiles, whiskers and outliers; scale: finishing time in minutes; coordinates: flipped axes.
+
+What it shows: The median finishing time increases across each of the age groups, going from approximately 200 minutes for runners aged 18-39 to 305 minutes for runners aged 80 and older. There are also considerably fewer runners represented in the older age groups.
+
+### Figure 2: Men had a shorter median finishing time
+
+```{r}
+#| label: fig2
+#| echo: false
+#| fig-alt: "Two boxplots comparing the distributions of finishing times between men and women, with a lower median for men."
+```
+
+Grammar line: Data: one row per runner; aesthetics: gender mapped to x and fill, finishing time mapped to y; geom: boxplot; stat: median, quartiles, whiskers and outliers; scales: discrete viridis colors and finishing time in minutes.
+
+What it shows: Men had a median finishing time of approximately 201 minutes, while women had a median finishing time of 226 minutes. Although there is a difference of about 25 minutes between the medians, there is still a considerable amount of overlap between the two distributions.
+
+### Figure 3: Older age groups generally had longer finishing times for both genders
+
+```{r}
+#| label: fig3
+#| echo: false
+#| fig-alt: "Two panels of horizontal boxplots showing the distributions of finishing times across age groups separately for men and women."
+```
+
+Grammar line: Data: one row per runner; aesthetics: finishing time mapped to x, age group mapped to y, and gender mapped to fill; geom: boxplot; stat: median, quartiles, whiskers and outliers; scales: shared finishing-time scale and discrete viridis colors; facet: gender.
+
+What it shows: The general increase in finishing times across age groups can be seen for both men and women. The difference between the two groups also appears to become smaller among some of the older age groups, although these groups contain considerably fewer runners.
+
+Grammar line: WRITE:
+
+What it shows: WRITE:
+
+## Integrity audit
+
+<!-- One row per final figure: at least two of the 14 codes (project page,
+Reference), one fix you made, and why. -->
+
+| Figure | Codes it meets (at least two) | One fix I made | Why |
+|---|---|---|---|
+| 1 | I3, I6, I2 | Flipped the axes and included sample sizes. | Makes the age groups easier to read and compare. |
+| 2 | I3, D4, D3 | Included the gender labels and sample sizes directly on the axis. | The reader does not need to rely on color or a legend to distinguish the groups. |
+| 3 | I3, I6, D4 | Separated the genders into panels with the same finishing-time scale. | Makes it easier to compare the age groups between genders without relying solely on color. |
+
+### Color check
+
+```{r}
+#| label: color-checks
+#| echo: false
+```
+
+### Before and after
+
+<!-- Left: fig_before (the earlier version, in the script). Right: the
+final version: change fig1 in ref.label below to the figure it matches. -->
+
+```{r}
+#| label: before-and-after
+#| ref.label: [fig_before, fig1]
+#| echo: false
+#| layout-ncol: 2
+#| fig-alt:
+#|   - "Vertical boxplots comparing finishing times across age groups without sample sizes."
+#|   - "Horizontal boxplots comparing finishing times across age groups with the sample size of each group included."
+```
+
+How the change alters what a reader sees: By flipping the axes and including the number of runners in each age group, the final version makes the labels easier to read while also giving the reader more information about how much data each boxplot represents.
+
+## Limits
+
+The dataset only contains results from the 2023 Boston Marathon, so the differences shown might not apply to other marathons or years. Some of the older age groups also contain considerably fewer runners, such as the 75-79 age group with 59 runners and the 80+ age group with only five runners, three of which are men and two of which are women. The differences in finishing times do not necessarily mean that age or gender alone caused those differences, since other factors, such as training and previous running experience, could have affected the results.
+
+## Why it matters
+
+Looking at finishing times across different age groups and genders provides a better understanding of how marathon results differ between groups of runners. It also shows how looking at the overall finishing time alone could hide some of the differences between these groups.
+
+## Sources
+
+Fay, J., Dykstra, A. J., & Ramler, I. (2023, June 27). *2023 Boston Marathon runners* [Data set]. SCORE Sports Data Repository. https://data.scorenetwork.org/running/boston_marathon_2023.html
+
+## Acknowledgments
+
+None.
+
+## AI use
+
+AI use: none.

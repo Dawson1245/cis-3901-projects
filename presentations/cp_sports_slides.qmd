@@ -1,0 +1,120 @@
+---
+# WRITE: What is this about, and who made it? (a title that names your topic)
+title: "WRITE: your title"
+author: "Your Name"
+format:
+  revealjs:
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!--
+About 5–7 slides that show a finding (about one minute each). Copy a `##`
+block to add one. Speaker notes are public: leave them out.
+
+Edit the code in the script. The report and the slides only read it.
+- The code lives in scripts/cp_sports.R. No code is pasted here: code
+  typed into a chunk here is ignored on render (the chunk runs the
+  script's code). Fix figures in the script.
+- A figure appears by naming its chunk: copy a figure chunk below and
+  change ref.label to the chunk's name in the script (fig1 ... fig4).
+- Replace each WRITE: line with your own words, and each fig-alt with one
+  sentence on what the reader should see in YOUR figure.
+-->
+
+```{r}
+#| label: project-root
+#| include: false
+# The slides run from presentations/; this makes the code run from the
+# project folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+knitr::read_chunk("scripts/cp_sports.R")
+```
+
+```{r}
+#| label: run-script
+#| include: false
+#| ref.label:
+#|   - setup
+#|   - helpers
+#|   - data
+#|   - move1
+#|   - move2
+#|   - move3
+#|   - prepared
+#|   - fig1
+#|   - fig2
+#|   - fig3
+#|   - fig4
+#|   - pathb
+```
+
+## Question(s)
+
+<!-- Your questions, naming the outcome and the groups compared. -->
+
+WRITE: your questions.
+
+## Data
+
+<!-- Where it's from, what one row is, how many rows, what you made or
+filtered. -->
+
+WRITE: where the data are from and what one row is. My file has
+`r scales::comma(nrow(sports))` rows; after my data moves,
+`r scales::comma(nrow(prepared))`.
+
+## WRITE: finding 1 headline
+
+<!-- State the finding in one sentence as this slide's heading, then the
+figure. -->
+
+```{r}
+#| label: finding-1
+#| ref.label: fig1
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+## WRITE: finding 2 headline
+
+```{r}
+#| label: finding-2
+#| ref.label: fig2
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+## WRITE: finding 3 headline
+
+<!-- Two questions? You can remove this slide. -->
+
+```{r}
+#| label: finding-3
+#| ref.label: fig3
+#| fig-alt: "WRITE: one sentence on what the reader should see"
+```
+
+## What it shows, and its limits
+
+<!-- Differences, not causes; small groups; what the data can't tell us. -->
+
+- WRITE: what the figures show (differences, not causes).
+- WRITE: which groups are small (their n), and what the data can't tell us.
+
+## Why it matters
+
+WRITE: one or two sentences on what your findings mean for the audience.
+
+## Sources and AI use
+
+<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
+
+- WRITE: data citation (APA), and any new package (Path B).
+- WRITE: "AI use: I used [tool] to [what for]." or "AI use: none."

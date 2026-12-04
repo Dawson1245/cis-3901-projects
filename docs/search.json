@@ -565,5 +565,138 @@
     "title": "Challenge Project: Fairness Data",
     "section": "Acknowledgements",
     "text": "Acknowledgements\nNone."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html",
+    "href": "reports/cp_sports_report.html",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "",
+    "text": "How does total finishing time differ across age groups?\nHow does total finishing time differ between male and female runners?\n\n\n\nAdded I2 to my first figure and D3 to my second figure by including clearer labels and sample sizes. Added a third figure that uses facets to compare finishing times across age groups separately for men and women, allowing me to look at both of my questions together."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#questions",
+    "href": "reports/cp_sports_report.html#questions",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "",
+    "text": "How does total finishing time differ across age groups?\nHow does total finishing time differ between male and female runners?\n\n\n\nAdded I2 to my first figure and D3 to my second figure by including clearer labels and sample sizes. Added a third figure that uses facets to compare finishing times across age groups separately for men and women, allowing me to look at both of my questions together."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#data",
+    "href": "reports/cp_sports_report.html#data",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Data",
+    "text": "Data\nThe dataset I am using contains the results of the 2023 Boston Marathon and comes from SCORE. Each row represents one runner, and there are 26,598 rows and 15 columns in the original dataset. All 26,598 rows were retained after preparing the data.\n\nput_in_place(\"sports.csv\")\n\nsports &lt;- read_csv(\"data/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(sports)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Never put a name, bib, team or judge column in a figure, table or\n# slide: those are private people (project page, Privacy).\nshow_columns(sports)\n\n# A tibble: 15 × 4\n   column             type      values missing\n   &lt;chr&gt;              &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 age_group          character     10       0\n 2 place_overall      numeric    26598       0\n 3 place_gender       numeric    15176       0\n 4 place_division     numeric     5285       0\n 5 name               character  26324       0\n 6 team               character     86       0\n 7 bib_number         character  26598       0\n 8 half_time          character   5062      72\n 9 finish_net         character   9156       0\n10 finish_gun         character   9355       0\n11 gender             character      2       0\n12 half_time_sec      numeric     5062      72\n13 finish_net_sec     numeric     9156       0\n14 finish_gun_sec     numeric     9355       0\n15 finish_net_minutes numeric     9156       0\n\n\n\nData move 1\n\n# Why my question needs this: Both questions require finishing times.\n\nmove1 &lt;- sports %&gt;%\n  filter(!is.na(finish_net_minutes))\n\nshow_change(sports, move1, group = age_group)\n\nRows: 26,598 -&gt; 26,598\n# A tibble: 10 × 4\n   age_group before after change\n   &lt;chr&gt;      &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n 1 18-39      10168 10168      0\n 2 40-44       4119  4119      0\n 3 45-49       4069  4069      0\n 4 50-54       3259  3259      0\n 5 55-59       2237  2237      0\n 6 60-64       1637  1637      0\n 7 65-69        770   770      0\n 8 70-74        275   275      0\n 9 75-79         59    59      0\n10 80+            5     5      0\n\nshow_change(sports, move1, group = gender)\n\nRows: 26,598 -&gt; 26,598\n# A tibble: 2 × 4\n  gender before after change\n  &lt;chr&gt;   &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 M       15175 15175      0\n2 W       11423 11423      0\n\n\nWhat it does and why my question needs it: This checks for and removes any rows that do not have a finishing time recorded, since both of my questions involve comparing finishing times between groups of runners. No rows needed to be removed.\n\n\nData move 2\n\n\n# Why my question needs this: Order the age groups from youngest to oldest.\n\nmove2 &lt;- move1 %&gt;%\n  mutate(age_group = factor(age_group, levels = c(\n    \"18-39\", \"40-44\", \"45-49\", \"50-54\", \"55-59\",\n    \"60-64\", \"65-69\", \"70-74\", \"75-79\", \"80+\"\n  )))\n\nshow_change(move1, move2, group = age_group)\n\nRows: 26,598 -&gt; 26,598\n# A tibble: 10 × 4\n   age_group before after change\n   &lt;chr&gt;      &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n 1 18-39      10168 10168      0\n 2 40-44       4119  4119      0\n 3 45-49       4069  4069      0\n 4 50-54       3259  3259      0\n 5 55-59       2237  2237      0\n 6 60-64       1637  1637      0\n 7 65-69        770   770      0\n 8 70-74        275   275      0\n 9 75-79         59    59      0\n10 80+            5     5      0\n\n\nWhat it does and why my question needs it: This puts the age groups in order from youngest to oldest so that it is easier to identify differences in finishing times across the different age groups.\n\n\nData move 3\n\n# Why my question needs this: Make gender labels easier to understand.\n\nmove3 &lt;- move2 %&gt;%\n  mutate(gender_label = recode(gender,\n                               \"M\" = \"Men\",\n                               \"W\" = \"Women\"))\n\nshow_change(move2, move3, group = gender_label)\n\nRows: 26,598 -&gt; 26,598\ngender_label is a new column: n in each group after.\n# A tibble: 2 × 2\n  gender_label after\n  &lt;chr&gt;        &lt;int&gt;\n1 Men          15175\n2 Women        11423\n\n\nWhat it does and why my question needs it: This creates a new column that uses more descriptive gender labels instead of the abbreviations in the original dataset, making the groups easier for the reader to identify."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#figures",
+    "href": "reports/cp_sports_report.html#figures",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Figures",
+    "text": "Figures\n\nFigure 1: Median finishing times increase across age groups\n\n\n\n\n\n\n\n\n\nGrammar line: Data: one row per runner; aesthetics: age group and net finishing time; geom: boxplot; stat: median, quartiles, whiskers and outliers; scale: finishing time in minutes; coordinates: flipped axes.\nWhat it shows: The median finishing time increases across each of the age groups, going from approximately 200 minutes for runners aged 18-39 to 305 minutes for runners aged 80 and older. There are also considerably fewer runners represented in the older age groups.\n\n\nFigure 2: Men had a shorter median finishing time\n\n\n\n\n\n\n\n\n\nGrammar line: Data: one row per runner; aesthetics: gender mapped to x and fill, finishing time mapped to y; geom: boxplot; stat: median, quartiles, whiskers and outliers; scales: discrete viridis colors and finishing time in minutes.\nWhat it shows: Men had a median finishing time of approximately 201 minutes, while women had a median finishing time of 226 minutes. Although there is a difference of about 25 minutes between the medians, there is still a considerable amount of overlap between the two distributions.\n\n\nFigure 3: Older age groups generally had longer finishing times for both genders\n\n\n\n\n\n\n\n\n\nGrammar line: Data: one row per runner; aesthetics: finishing time mapped to x, age group mapped to y, and gender mapped to fill; geom: boxplot; stat: median, quartiles, whiskers and outliers; scales: shared finishing-time scale and discrete viridis colors; facet: gender.\nWhat it shows: The general increase in finishing times across age groups can be seen for both men and women. The difference between the two groups also appears to become smaller among some of the older age groups, although these groups contain considerably fewer runners.\nGrammar line: WRITE:\nWhat it shows: WRITE:"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#integrity-audit",
+    "href": "reports/cp_sports_report.html#integrity-audit",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\n1\nI3, I6, I2\nFlipped the axes and included sample sizes.\nMakes the age groups easier to read and compare.\n\n\n2\nI3, D4, D3\nIncluded the gender labels and sample sizes directly on the axis.\nThe reader does not need to rely on color or a legend to distinguish the groups.\n\n\n3\nI3, I6, D4\nSeparated the genders into panels with the same finishing-time scale.\nMakes it easier to compare the age groups between genders without relying solely on color.\n\n\n\n\nColor check\n\n\n\nfig2: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\nfig3: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: By flipping the axes and including the number of runners in each age group, the final version makes the labels easier to read while also giving the reader more information about how much data each boxplot represents."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#limits",
+    "href": "reports/cp_sports_report.html#limits",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Limits",
+    "text": "Limits\nThe dataset only contains results from the 2023 Boston Marathon, so the differences shown might not apply to other marathons or years. Some of the older age groups also contain considerably fewer runners, such as the 75-79 age group with 59 runners and the 80+ age group with only five runners, three of which are men and two of which are women. The differences in finishing times do not necessarily mean that age or gender alone caused those differences, since other factors, such as training and previous running experience, could have affected the results."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#why-it-matters",
+    "href": "reports/cp_sports_report.html#why-it-matters",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Why it matters",
+    "text": "Why it matters\nLooking at finishing times across different age groups and genders provides a better understanding of how marathon results differ between groups of runners. It also shows how looking at the overall finishing time alone could hide some of the differences between these groups."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#sources",
+    "href": "reports/cp_sports_report.html#sources",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Sources",
+    "text": "Sources\nFay, J., Dykstra, A. J., & Ramler, I. (2023, June 27). 2023 Boston Marathon runners [Data set]. SCORE Sports Data Repository. https://data.scorenetwork.org/running/boston_marathon_2023.html"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#acknowledgments",
+    "href": "reports/cp_sports_report.html#acknowledgments",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nNone."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#ai-use",
+    "href": "reports/cp_sports_report.html#ai-use",
+    "title": "Boston Marathon Finishing Times by Age Group and Gender",
+    "section": "AI use",
+    "text": "AI use\nAI use: none."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html",
+    "href": "presentations/cp_sports_slides.html",
+    "title": "WRITE: your title",
+    "section": "",
+    "text": "WRITE: your questions."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#questions",
+    "href": "presentations/cp_sports_slides.html#questions",
+    "title": "WRITE: your title",
+    "section": "",
+    "text": "WRITE: your questions."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#data",
+    "href": "presentations/cp_sports_slides.html#data",
+    "title": "WRITE: your title",
+    "section": "Data",
+    "text": "Data\n\nWRITE: where the data are from and what one row is. My file has 26,598 rows; after my data moves, 26,598."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#write-finding-1-headline",
+    "href": "presentations/cp_sports_slides.html#write-finding-1-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 1 headline",
+    "text": "WRITE: finding 1 headline"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#write-finding-2-headline",
+    "href": "presentations/cp_sports_slides.html#write-finding-2-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 2 headline",
+    "text": "WRITE: finding 2 headline"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#write-finding-3-headline",
+    "href": "presentations/cp_sports_slides.html#write-finding-3-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 3 headline",
+    "text": "WRITE: finding 3 headline"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "title": "WRITE: your title",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\n\nWRITE: what the figures show (differences, not causes).\nWRITE: which groups are small (their n), and what the data can’t tell us."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#why-it-matters",
+    "href": "presentations/cp_sports_slides.html#why-it-matters",
+    "title": "WRITE: your title",
+    "section": "Why it matters",
+    "text": "Why it matters\nWRITE: one or two sentences on what your findings mean for the audience."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "title": "WRITE: your title",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\n\nWRITE: data citation (APA), and any new package (Path B).\nWRITE: “AI use: I used [tool] to [what for].” or “AI use: none.”"
   }
 ]
