@@ -387,100 +387,100 @@
   {
     "objectID": "presentations/cp_fairness_slides.html",
     "href": "presentations/cp_fairness_slides.html",
-    "title": "WRITE: your title",
+    "title": "Income Differences By Gender and Employment",
     "section": "",
-    "text": "WRITE: your questions."
+    "text": "How does the percentage of those who earn above $50K differ between women and men?\nHow do weekly working hours differ across education levels?\nWithin each type of employer (private, self-employed, government), how does the share of women and of men earning over $50K compare?"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#questions",
     "href": "presentations/cp_fairness_slides.html#questions",
-    "title": "WRITE: your title",
-    "section": "",
-    "text": "WRITE: your questions."
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
+    "section": "Question(s)",
+    "text": "Question(s)\n\n\nHow does the percentage of those who earn above $50K differ between women and men?\nHow do weekly working hours differ across education levels?\nWithin each type of employer (private, self-employed, government), how does the share of women and of men earning over $50K compare?"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#data",
     "href": "presentations/cp_fairness_slides.html#data",
-    "title": "WRITE: your title",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
     "section": "Data",
-    "text": "Data\n\nWRITE: where the data are from and what one row is. My file has 5,000 rows; after my data moves, 5,000."
+    "text": "Data\n\nAdult dataset (1994) from the UCI Machine Learning Repository, accessed through Fairlearn.\nEach row represents one person.\n5,000 rows before and 5,000 rows after data preparation.\nCreated a Boolean income variable, reordered education levels, and grouped employer types.\nExcluded 293 people from Figure 3 due to missing work classifications or working without pay."
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#write-finding-1-headline",
     "href": "presentations/cp_fairness_slides.html#write-finding-1-headline",
-    "title": "WRITE: your title",
+    "title": "Income Differences By Gender and Employment",
     "section": "WRITE: finding 1 headline",
-    "text": "WRITE: finding 1 headline\n\n\n\nNot done yet."
+    "text": "WRITE: finding 1 headline"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#write-finding-2-headline",
     "href": "presentations/cp_fairness_slides.html#write-finding-2-headline",
-    "title": "WRITE: your title",
+    "title": "Income Differences By Gender and Employment",
     "section": "WRITE: finding 2 headline",
-    "text": "WRITE: finding 2 headline\n\n\nNot done yet."
+    "text": "WRITE: finding 2 headline"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#write-finding-3-headline",
     "href": "presentations/cp_fairness_slides.html#write-finding-3-headline",
-    "title": "WRITE: your title",
+    "title": "Income Differences By Gender and Employment",
     "section": "WRITE: finding 3 headline",
-    "text": "WRITE: finding 3 headline\n\n\n\nNot done yet."
+    "text": "WRITE: finding 3 headline"
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
     "href": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
-    "title": "WRITE: your title",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
     "section": "What it shows, and its limits",
-    "text": "What it shows, and its limits\n\n\nWRITE: what the figures show (differences, not causes).\nWRITE: which groups are small (their n), and what the data can’t tell us."
+    "text": "What it shows, and its limits\n\nIncome rates differ between women and men across all three employer types.\nMost education levels have similar median weekly working hours.\nSome groups are relatively small, such as preschool (n = 6) and self-employed women (n = 101).\nThe data is from 1994 and may not represent current conditions.\nThe data shows differences between groups, not what causes them."
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#why-it-matters",
     "href": "presentations/cp_fairness_slides.html#why-it-matters",
-    "title": "WRITE: your title",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
     "section": "Why it matters",
-    "text": "Why it matters\nWRITE: one or two sentences on what your findings mean for the audience."
+    "text": "Why it matters\nComparing income rates across employer types shows that the differences between women and men are not limited to one type of employment. Comparing working hours across education levels also shows that higher education does not necessarily correspond to longer workweeks."
   },
   {
     "objectID": "presentations/cp_fairness_slides.html#sources-and-ai-use",
     "href": "presentations/cp_fairness_slides.html#sources-and-ai-use",
-    "title": "WRITE: your title",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
     "section": "Sources and AI use",
-    "text": "Sources and AI use\n\n\nWRITE: data citation (APA), and any new package (Path B).\nWRITE: “AI use: I used [tool] to [what for].” or “AI use: none.”"
+    "text": "Sources and AI use\n\nBecker, B., & Kohavi, R. (1996). Adult [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20\nFairlearn. (n.d.). fairlearn.datasets.fetch_adult. https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html\n\nAI use: None"
   },
   {
     "objectID": "reports/cp_fairness_report.html",
     "href": "reports/cp_fairness_report.html",
     "title": "Challenge Project: Fairness Data",
     "section": "",
-    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_fairness.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+    "text": "How does the percentage of those who earn above $50K differ between women and men?\nHow do weekly working hours differ across education levels?\nWithin each type of employer (private, self-employed, government), how does the share of women and of men earning over $50K compare?\n\n\n\nFirst question was slightly reworded to say “women and men” instead of just “gender”. Third question was added at instructor’s request, in order to make up for the first question’s overlap with another student’s."
   },
   {
     "objectID": "reports/cp_fairness_report.html#questions",
     "href": "reports/cp_fairness_report.html#questions",
     "title": "Challenge Project: Fairness Data",
-    "section": "Questions",
-    "text": "Questions\nWRITE: your two or three questions, one sentence each, naming the outcome and the groups compared.\n\nWRITE:\nWRITE:\n\n\nChanges from my approved proposal\nWRITE: one line for each change, and why; or “None”."
+    "section": "",
+    "text": "How does the percentage of those who earn above $50K differ between women and men?\nHow do weekly working hours differ across education levels?\nWithin each type of employer (private, self-employed, government), how does the share of women and of men earning over $50K compare?\n\n\n\nFirst question was slightly reworded to say “women and men” instead of just “gender”. Third question was added at instructor’s request, in order to make up for the first question’s overlap with another student’s."
   },
   {
     "objectID": "reports/cp_fairness_report.html#data",
     "href": "reports/cp_fairness_report.html#data",
     "title": "Challenge Project: Fairness Data",
     "section": "Data",
-    "text": "Data\nWRITE: where the data come from (cite them in Sources), what one row is, and how many rows.\n\nput_in_place(\"fairness.csv\")\n\nfairness &lt;- read_csv(\"data/fairness.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Your data describe people by sensitive attributes: describe groups\n# respectfully, and show small groups with their n.\nshow_columns(fairness)\n\n# A tibble: 15 × 4\n   column         type      values missing\n   &lt;chr&gt;          &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 person_id      numeric     5000       0\n 2 age            numeric       70       0\n 3 workclass      character      8     290\n 4 education      character     16       0\n 5 education_num  numeric       16       0\n 6 marital_status character      7       0\n 7 occupation     character     15     290\n 8 relationship   character      6       0\n 9 race           character      5       0\n10 sex            character      2       0\n11 capital_gain   numeric       80       0\n12 capital_loss   numeric       62       0\n13 hours_per_week numeric       77       0\n14 native_country character     41      93\n15 income         character      2       0\n\n\n\nData move 1\n\n# Why my question needs this: ___\nmove1 &lt;- fairness\n# Example: move1 &lt;- fairness %&gt;% filter(...)\n# show_change(fairness, move1, group = ...)\n\nWhat it does and why my question needs it: WRITE:\n\n\nData move 2\n\n\n# Why my question needs this: ___\nmove2 &lt;- move1\n# Example: move2 &lt;- move1 %&gt;% mutate(...)\n# show_change(move1, move2, group = ...)\n\nWhat it does and why my question needs it: WRITE:\n\n\nData move 3\n\n# Why my question needs this: ___\nmove3 &lt;- move2\n# Example: move3 &lt;- move2 %&gt;% filter(...)\n# show_change(move2, move3, group = ...)\n\nWhat it does and why my question needs it: WRITE:"
+    "text": "Data\nThe data comes from the UCI Machine Learning Repository. Each row is one person, and there are 5,000 rows. I created two new variables and reordered the education levels without removing any rows.\n\nput_in_place(\"fairness.csv\")\n\nfairness &lt;- read_csv(\"data/fairness.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Your data describe people by sensitive attributes: describe groups\n# respectfully, and show small groups with their n.\nshow_columns(fairness)\n\n# A tibble: 15 × 4\n   column         type      values missing\n   &lt;chr&gt;          &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 person_id      numeric     5000       0\n 2 age            numeric       70       0\n 3 workclass      character      8     290\n 4 education      character     16       0\n 5 education_num  numeric       16       0\n 6 marital_status character      7       0\n 7 occupation     character     15     290\n 8 relationship   character      6       0\n 9 race           character      5       0\n10 sex            character      2       0\n11 capital_gain   numeric       80       0\n12 capital_loss   numeric       62       0\n13 hours_per_week numeric       77       0\n14 native_country character     41      93\n15 income         character      2       0\n\n\n\nData move 1\n\n# Why my question needs this: Create a variable that makes it easier to\n# calculate the percentage of people earning over $50K.\nmove1 &lt;- fairness %&gt;%\n  mutate(has_outcome = income == \"&gt;50K\")\n\nshow_change(fairness, move1, group = sex)\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 2 × 4\n  sex    before after change\n  &lt;chr&gt;   &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Female   1657  1657      0\n2 Male     3343  3343      0\n\n\nWhat it does and why my question needs it: I created a Boolean variable that indicates whether or not a person earns over $50K. This makes it easier to calculate the percentages needed for my first and third questions. All 5,000 rows were kept.\n\n\nData move 2\n\n\n# Why my question needs this: Order the education levels based on how advanced\n# they are rather than alphabetically, making the graph easier to interpret.\nmove2 &lt;- move1 %&gt;%\n  mutate(education = reorder(education, education_num))\n\nshow_change(move1, move2, group = education)\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 16 × 4\n   education    before after change\n   &lt;chr&gt;         &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n 1 10th            135   135      0\n 2 11th            168   168      0\n 3 12th             70    70      0\n 4 1st-4th          22    22      0\n 5 5th-6th          59    59      0\n 6 7th-8th          82    82      0\n 7 9th              75    75      0\n 8 Assoc-acdm      166   166      0\n 9 Assoc-voc       220   220      0\n10 Bachelors       858   858      0\n11 Doctorate        61    61      0\n12 HS-grad        1621  1621      0\n13 Masters         266   266      0\n14 Preschool         6     6      0\n15 Prof-school      92    92      0\n16 Some-college   1099  1099      0\n\n\nWhat it does and why my question needs it: I reordered the education levels based on how advanced they are rather than alphabetically. This should make it easier to interpret the differences in weekly working hours across education levels. All 5,000 rows were kept, and the number of people in each education level stayed the same.\n\n\nData move 3\n\n# Why my question needs this: Combine similar types of employers into broader\n# groups so that I can compare the percentage of women and men earning over\n# $50K within each employer type.\nmove3 &lt;- move2 %&gt;%\n  mutate(employer_type = case_when(\n    workclass == \"Private\" ~ \"Private\",\n    workclass %in% c(\"Self-emp-inc\",\n                     \"Self-emp-not-inc\") ~ \"Self-employed\",\n    workclass %in% c(\"Federal-gov\",\n                     \"Local-gov\",\n                     \"State-gov\") ~ \"Government\",\n    TRUE ~ \"Other\"\n  ))\n\nshow_change(move2, move3, group = workclass)\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 8 × 4\n  workclass        before after change\n  &lt;chr&gt;             &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Federal-gov         140   140      0\n2 Local-gov           323   323      0\n3 Private            3472  3472      0\n4 Self-emp-inc        166   166      0\n5 Self-emp-not-inc    413   413      0\n6 State-gov           193   193      0\n7 Without-pay           3     3      0\n8 &lt;NA&gt;                290   290      0\n\nshow_change(move2, move3, group = employer_type)\n\nRows: 5,000 -&gt; 5,000\nemployer_type is a new column: n in each group after.\n# A tibble: 4 × 2\n  employer_type after\n  &lt;chr&gt;         &lt;int&gt;\n1 Government      656\n2 Other           293\n3 Private        3472\n4 Self-employed   579\n\n\nWhat it does and why my question needs it: I combined similar work classifications into four broader employer types: Private (3,472), Government (656), Self-employed (579), and Other (293). This makes it easier to compare income rates between women and men within each employer type for my third question. All 5,000 rows were kept, but the 293 people in the Other category will not be included in the third figure because 290 have a missing work classification and 3 work without pay."
   },
   {
     "objectID": "reports/cp_fairness_report.html#figures",
     "href": "reports/cp_fairness_report.html#figures",
     "title": "Challenge Project: Fairness Data",
     "section": "Figures",
-    "text": "Figures\n\nWRITE: Figure 1 headline (the finding, in one sentence)\n\n\nNot done yet.\n\n\nGrammar line: WRITE:\nWhat it shows: WRITE:\n\n\nWRITE: Figure 2 headline\n\n\nNot done yet.\n\n\nGrammar line: WRITE:\nWhat it shows: WRITE:\n\n\nWRITE: Figure 3 headline\n\n\nNot done yet.\n\n\nGrammar line: WRITE:\nWhat it shows: WRITE:\n\n\nWRITE: Figure 4 headline\n\n\n\nNot done yet.\n\n\nGrammar line: WRITE:\nWhat it shows: WRITE:"
+    "text": "Figures\n\nFigure 1: Men earn above $50K more often than women\n\n\n\n\n\n\n\n\n\nGrammar line: Data: one row per sex after summarizing; aesthetics: sex and sample size on the x-axis, income rate on the y-axis, and fill by sex; geoms: bars, error bars, and text labels; stat: mean and standard error calculated before plotting; scale: percentage scale on the y-axis.\nWhat it shows: Around 30.4% of men earn above $50K compared to 10.9% of women. This is a difference of 19.5 percentage points, showing that a considerably larger percentage of men in this dataset earn above $50K.\n\n\nFigure 2: Median workweeks are near 40 hours for most education levels\n\n\n\n\n\n\n\n\n\nGrammar line: Data: one row per person; aesthetics: weekly working hours on the x-axis and education level on the y-axis; geoms: boxplots and a vertical reference line at 40 hours; stat: median, quartiles, whiskers, and outliers; scale: linear scale for hours and education levels ordered by educational attainment.\nWhat it shows: Most education levels have a median of around 40 working hours per week, although those with professional school degrees have a higher median. The amount of variation in working hours also differs between education levels, and the reference line makes it easier to compare each group to a 40-hour workweek.\n\n\nFigure 3: Men earn above $50K more often across all three employer types\n\n\n\n\n\n\n\n\n\nGrammar line: Data: 4,707 people summarized into groups by sex and employer type; aesthetics: sex on the x-axis, income rate on the y-axis, and fill by sex; geoms: bars, error bars, and text labels; stat: mean and standard error calculated before plotting; scale: percentage scale on the y-axis; facets: employer type, with the same scale across all three panels.\nWhat it shows: Across all three employer types, a larger percentage of men earn over $50K than women. The difference is largest among government employees at around 24.3 percentage points, while private employees have the smallest difference at around 18.1 percentage points."
   },
   {
     "objectID": "reports/cp_fairness_report.html#integrity-audit",
     "href": "reports/cp_fairness_report.html#integrity-audit",
     "title": "Challenge Project: Fairness Data",
     "section": "Integrity audit",
-    "text": "Integrity audit\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nColor check\n\n\nBefore and after\n\n\n\n\nNot done yet.\n\n\nNot done yet.\n\n\n\nHow the change alters what a reader sees: WRITE:"
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\nFigure 1: Income rates by sex\nD4, I2\nRemoved the unnecessary legend and labeled each bar directly.\nReaders can identify each group and its percentage without relying on color or a legend.\n\n\nFigure 2: Weekly working hours by education level\nI3, I6\nAdded a dashed reference line at 40 hours.\nThis makes it easier to compare the working hours of each education group to a 40-hour workweek.\n\n\nFigure 3: Income rates by sex and employer type\nI4, I1, D3\nChanged the headline to state the finding rather than just describe the graph.\nReaders can immediately understand the main finding across the three employer types.\n\n\n\n\nColor check\n\n\n\nfig1: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\nfig3: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: Adding the 40-hour reference line makes it easier to see which education groups have median working hours above, below, or around 40 hours per week."
   },
   {
     "objectID": "reports/cp_fairness_report.html#path-b-only-if-you-chose-it",
@@ -494,21 +494,21 @@
     "href": "reports/cp_fairness_report.html#limits",
     "title": "Challenge Project: Fairness Data",
     "section": "Limits",
-    "text": "Limits\nWRITE: differences, not causes; small groups (with their n); what the data can’t tell us."
+    "text": "Limits\nThe data is from 1994, so the findings may not accurately represent income and working hours today. The data shows differences between groups, but it does not explain what causes those differences. Some groups also have relatively small sample sizes, such as those with a preschool education (n = 6) and self-employed women (n = 101), making their results less reliable for drawing broader conclusions."
   },
   {
     "objectID": "reports/cp_fairness_report.html#why-it-matters",
     "href": "reports/cp_fairness_report.html#why-it-matters",
     "title": "Challenge Project: Fairness Data",
     "section": "Why it matters",
-    "text": "Why it matters\nWRITE: one or two sentences on what your findings mean for the reader."
+    "text": "Why it matters\nThe findings show that differences in income between women and men are present across all three employer types, rather than being limited to one particular type of employment. Comparing groups both individually and within broader categories can help identify patterns that might otherwise be overlooked."
   },
   {
     "objectID": "reports/cp_fairness_report.html#sources",
     "href": "reports/cp_fairness_report.html#sources",
     "title": "Challenge Project: Fairness Data",
     "section": "Sources",
-    "text": "Sources\nWRITE: APA references for your dataset (Fairlearn and the original source) and for any new package (Path B)."
+    "text": "Sources\nBecker, B., & Kohavi, R. (1996). Adult [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20\nFairlearn. (n.d.). fairlearn.datasets.fetch_adult. https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html"
   },
   {
     "objectID": "reports/cp_fairness_report.html#acknowledgments",
@@ -522,6 +522,48 @@
     "href": "reports/cp_fairness_report.html#ai-use",
     "title": "Challenge Project: Fairness Data",
     "section": "AI use",
-    "text": "AI use\nWRITE: one public line only: “AI use: I used [tool] to [what for].” or “AI use: none.” (Your AI log and conversations go in Blackboard, never here: project page.)"
+    "text": "AI use\nAI use: none."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#men-earn-above-50k-more-often-than-women",
+    "href": "presentations/cp_fairness_slides.html#men-earn-above-50k-more-often-than-women",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
+    "section": "Men earn above $50K more often than women",
+    "text": "Men earn above $50K more often than women"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#median-workweeks-are-near-40-hours-for-most-education-levels",
+    "href": "presentations/cp_fairness_slides.html#median-workweeks-are-near-40-hours-for-most-education-levels",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
+    "section": "Median workweeks are near 40 hours for most education levels",
+    "text": "Median workweeks are near 40 hours for most education levels"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#men-earn-above-50k-more-often-across-all-three-employer-types",
+    "href": "presentations/cp_fairness_slides.html#men-earn-above-50k-more-often-across-all-three-employer-types",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
+    "section": "Men earn above $50K more often across all three employer types",
+    "text": "Men earn above $50K more often across all three employer types"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#government-employees-have-the-largest-income-rate-gap",
+    "href": "presentations/cp_fairness_slides.html#government-employees-have-the-largest-income-rate-gap",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
+    "section": "Government employees have the largest income rate gap",
+    "text": "Government employees have the largest income rate gap\n\nThe difference is approximately 24.3 percentage points."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#private-employees-have-the-lowest-income-rates-for-both-sexes",
+    "href": "presentations/cp_fairness_slides.html#private-employees-have-the-lowest-income-rates-for-both-sexes",
+    "title": "Income and Working Hours by Sex, Education, and Employer Type",
+    "section": "Private employees have the lowest income rates for both sexes",
+    "text": "Private employees have the lowest income rates for both sexes\n\nAround 10% of women and 28.1% of men working for private employers earn above $50K."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#acknowledgements",
+    "href": "reports/cp_fairness_report.html#acknowledgements",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nNone."
   }
 ]

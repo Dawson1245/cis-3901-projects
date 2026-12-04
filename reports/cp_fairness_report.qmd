@@ -1,7 +1,7 @@
 ---
 title: "Challenge Project: Fairness Data"
 subtitle: "CIS-3901 · Challenge Project"
-author: "Your Name"
+author: "Dawson Raynes"
 date: today
 format:
   html:
@@ -13,15 +13,6 @@ execute:
   warning: false
   message: false
 ---
-
-::: {.callout-important}
-## Edit the code in the script. The report and the slides only read it.
-
-The code lives in `scripts/cp_fairness.R`. Your words (questions, findings,
-limits) live in the report and the slides. Keep the code chunks here empty:
-on render, each one runs the script's code, so code typed into them is
-ignored. Fix the code in the script.
-:::
 
 ```{r}
 #| label: project-root
@@ -63,20 +54,18 @@ How to use this template
 
 ## Questions
 
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
-
-1. WRITE:
-2. WRITE:
+1. How does the percentage of those who earn above $50K differ between women and men?
+2. How do weekly working hours differ across education levels?
+3. Within each type of employer (private, self-employed, government), how does the share of women and of men earning over $50K compare?
 
 ### Changes from my approved proposal
 
-WRITE: one line for each change, and why; or "None".
+First question was slightly reworded to say "women and men" instead of just "gender".
+Third question was added at instructor's request, in order to make up for the first question's overlap with another student's.
 
 ## Data
 
-WRITE: where the data come from (cite them in Sources), what one row is,
-and how many rows.
+The data comes from the UCI Machine Learning Repository. Each row is one person, and there are 5,000 rows. I created two new variables and reordered the education levels without removing any rows.
 
 ```{r}
 #| label: data
@@ -88,7 +77,7 @@ and how many rows.
 #| label: move1
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I created a Boolean variable that indicates whether or not a person earns over $50K. This makes it easier to calculate the percentages needed for my first and third questions. All 5,000 rows were kept.
 
 ### Data move 2
 
@@ -98,7 +87,7 @@ What it does and why my question needs it: WRITE:
 #| label: move2
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I reordered the education levels based on how advanced they are rather than alphabetically. This should make it easier to interpret the differences in weekly working hours across education levels. All 5,000 rows were kept, and the number of people in each education level stayed the same.
 
 ### Data move 3
 
@@ -106,7 +95,7 @@ What it does and why my question needs it: WRITE:
 #| label: move3
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I combined similar work classifications into four broader employer types: Private (3,472), Government (656), Self-employed (579), and Other (293). This makes it easier to compare income rates between women and men within each employer type for my third question. All 5,000 rows were kept, but the 293 people in the Other category will not be included in the third figure because 290 have a missing work classification and 3 work without pay.
 
 ```{r}
 #| label: prepared
@@ -115,55 +104,41 @@ What it does and why my question needs it: WRITE:
 
 ## Figures
 
-### WRITE: Figure 1 headline (the finding, in one sentence)
+### Figure 1: Men earn above $50K more often than women
 
 ```{r}
 #| label: fig1
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "A bar chart showing that 30.4% of men and 10.9% of women earn above $50K, with standard error bars and sample sizes."
 ```
 
-Grammar line: WRITE:
+Grammar line: Data: one row per sex after summarizing; aesthetics: sex and sample size on the x-axis, income rate on the y-axis, and fill by sex; geoms: bars, error bars, and text labels; stat: mean and standard error calculated before plotting; scale: percentage scale on the y-axis.
 
-What it shows: WRITE:
+What it shows: Around 30.4% of men earn above $50K compared to 10.9% of women. This is a difference of 19.5 percentage points, showing that a considerably larger percentage of men in this dataset earn above $50K.
 
-### WRITE: Figure 2 headline
+### Figure 2: Median workweeks are near 40 hours for most education levels
 
 ```{r}
 #| label: fig2
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Horizontal boxplots comparing weekly working hours across education levels, with most medians near the dashed 40-hour reference line."
 ```
 
-Grammar line: WRITE:
+Grammar line: Data: one row per person; aesthetics: weekly working hours on the x-axis and education level on the y-axis; geoms: boxplots and a vertical reference line at 40 hours; stat: median, quartiles, whiskers, and outliers; scale: linear scale for hours and education levels ordered by educational attainment.
 
-What it shows: WRITE:
+What it shows: Most education levels have a median of around 40 working hours per week, although those with professional school degrees have a higher median. The amount of variation in working hours also differs between education levels, and the reference line makes it easier to compare each group to a 40-hour workweek.
 
-### WRITE: Figure 3 headline
+### Figure 3: Men earn above $50K more often across all three employer types
 
 ```{r}
 #| label: fig3
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three panels comparing the percentage of women and men earning above $50K within each employer type, with men having higher percentages in all three panels."
 ```
 
-Grammar line: WRITE:
+Grammar line: Data: 4,707 people summarized into groups by sex and employer type; aesthetics: sex on the x-axis, income rate on the y-axis, and fill by sex; geoms: bars, error bars, and text labels; stat: mean and standard error calculated before plotting; scale: percentage scale on the y-axis; facets: employer type, with the same scale across all three panels.
 
-What it shows: WRITE:
-
-### WRITE: Figure 4 headline
-
-<!-- Figure 4 is optional: delete this section if you don't use it. -->
-
-```{r}
-#| label: fig4
-#| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
-```
-
-Grammar line: WRITE:
-
-What it shows: WRITE:
+What it shows: Across all three employer types, a larger percentage of men earn over $50K than women. The difference is largest among government employees at around 24.3 percentage points, while private employees have the smallest difference at around 18.1 percentage points.
 
 ## Integrity audit
 
@@ -172,9 +147,9 @@ Reference), one fix you made, and why. -->
 
 | Figure | Codes it meets (at least two) | One fix I made | Why |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Figure 1: Income rates by sex | D4, I2 | Removed the unnecessary legend and labeled each bar directly. | Readers can identify each group and its percentage without relying on color or a legend. |
+| Figure 2: Weekly working hours by education level | I3, I6 | Added a dashed reference line at 40 hours. | This makes it easier to compare the working hours of each education group to a 40-hour workweek. |
+| Figure 3: Income rates by sex and employer type | I4, I1, D3 | Changed the headline to state the finding rather than just describe the graph. | Readers can immediately understand the main finding across the three employer types. |
 
 ### Color check
 
@@ -185,52 +160,36 @@ Reference), one fix you made, and why. -->
 
 ### Before and after
 
-<!-- Left: fig_before (the earlier version, in the script). Right: the
-final version: change fig1 in ref.label below to the figure it matches. -->
-
 ```{r}
 #| label: before-and-after
-#| ref.label: [fig_before, fig1]
+#| ref.label: [fig_before, fig2]
 #| echo: false
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "WRITE: one sentence on the earlier version"
-#|   - "WRITE: one sentence on the final version"
+#|   - "Boxplots showing weekly working hours across education levels without a reference line."
+#|   - "Boxplots showing weekly working hours across education levels with a dashed reference line at 40 hours."
 ```
 
-How the change alters what a reader sees: WRITE:
-
-## Path B (only if you chose it)
-
-<!-- Path A? Delete this section. -->
-
-```{r}
-#| label: pathb
-#| echo: false
-```
-
-How my new tool fits the grammar of graphics: WRITE:
+How the change alters what a reader sees: Adding the 40-hour reference line makes it easier to see which education groups have median working hours above, below, or around 40 hours per week.
 
 ## Limits
 
-WRITE: differences, not causes; small groups (with their n); what the data
-can't tell us.
+The data is from 1994, so the findings may not accurately represent income and working hours today. The data shows differences between groups, but it does not explain what causes those differences. Some groups also have relatively small sample sizes, such as those with a preschool education (n = 6) and self-employed women (n = 101), making their results less reliable for drawing broader conclusions.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the reader.
+The findings show that differences in income between women and men are present across all three employer types, rather than being limited to one particular type of employment. Comparing groups both individually and within broader categories can help identify patterns that might otherwise be overlooked.
 
 ## Sources
 
-WRITE: APA references for your dataset (Fairlearn and the original source)
-and for any new package (Path B).
+Becker, B., & Kohavi, R. (1996). *Adult* [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20
 
-## Acknowledgments
+Fairlearn. (n.d.). *fairlearn.datasets.fetch_adult*. https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html
 
-WRITE: people who helped (a classmate, a tutor), or "None".
+## Acknowledgements
+
+None.
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never
-here: project page.)
+AI use: none.

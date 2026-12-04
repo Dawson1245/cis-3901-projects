@@ -285,22 +285,38 @@ show_columns(fairness)
 #   it).
 
 ## ---- move1 ----
-# Why my question needs this: ___
-move1 <- fairness
-# Example: move1 <- fairness %>% filter(...)
-# show_change(fairness, move1, group = ...)
+# Why my question needs this: Create a variable that makes it easier to
+# calculate the percentage of people earning over $50K.
+move1 <- fairness %>%
+  mutate(has_outcome = income == ">50K")
+
+show_change(fairness, move1, group = sex)
 
 ## ---- move2 ----
-# Why my question needs this: ___
-move2 <- move1
-# Example: move2 <- move1 %>% mutate(...)
-# show_change(move1, move2, group = ...)
+# Why my question needs this: Order the education levels based on how advanced
+# they are rather than alphabetically, making the graph easier to interpret.
+move2 <- move1 %>%
+  mutate(education = reorder(education, education_num))
+
+show_change(move1, move2, group = education)
 
 ## ---- move3 ----
-# Why my question needs this: ___
-move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
+# Why my question needs this: Combine similar types of employers into broader
+# groups so that I can compare the percentage of women and men earning over
+# $50K within each employer type.
+move3 <- move2 %>%
+  mutate(employer_type = case_when(
+    workclass == "Private" ~ "Private",
+    workclass %in% c("Self-emp-inc",
+                     "Self-emp-not-inc") ~ "Self-employed",
+    workclass %in% c("Federal-gov",
+                     "Local-gov",
+                     "State-gov") ~ "Government",
+    TRUE ~ "Other"
+  ))
+
+show_change(move2, move3, group = workclass)
+show_change(move2, move3, group = employer_type)
 
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
@@ -327,31 +343,111 @@ prepared <- move3
 # checks out of them (the report shows every color check for you).
 
 ## ---- fig1 ----
-fig1 <- NULL
+fig1_data <- prepared %>%
+  group_by(sex) %>%
+  summarize(
+    n = n(),
+    rate = mean(has_outcome),
+    se = sqrt(rate * (1 - rate) / n)
+  ) %>%
+  mutate(label = paste0(sex, " (n = ", n, ")"))
+
+fig1 <- ggplot(fig1_data, aes(x = label, y = rate, fill = sex)) +
+  geom_col(width = 0.6) +
+  geom_errorbar(aes(ymin = rate - se, ymax = rate + se),
+                width = 0.15) +
+  geom_text(aes(y = rate + se,
+                label = scales::percent(rate, accuracy = 0.1)),
+            vjust = -0.6) +
+  scale_y_continuous(labels = scales::label_percent(),
+                     expand = expansion(mult = c(0, 0.15))) +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "Men earn above $50K more often than women",
+    x = "Sex",
+    y = "Percentage earning above $50K",
+    caption = "Error bars show one standard error."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
 show_plot(fig1)
 
 ## ---- fig2 ----
-fig2 <- NULL
+fig2_data <- prepared %>%
+  filter(!is.na(education), !is.na(hours_per_week)) %>%
+  group_by(education) %>%
+  mutate(
+    n = n(),
+    label = paste0(education, " (n = ", n, ")")
+  ) %>%
+  ungroup() %>%
+  mutate(label = reorder(label, education_num))
+
+fig2 <- ggplot(fig2_data, aes(x = hours_per_week, y = label)) +
+  geom_boxplot(fill = "steelblue") +
+  geom_vline(xintercept = 40, linetype = "dashed", color = "black") +
+  labs(
+    title = "Median workweeks are near 40 hours for most education levels",
+    x = "Hours worked per week",
+    y = "Education level",
+    caption = "Dashed line represents a 40-hour workweek."
+  ) +
+  theme_minimal()
+
 show_plot(fig2)
 
 ## ---- fig3 ----
-fig3 <- NULL
+fig3_data <- prepared %>%
+  filter(employer_type != "Other") %>%
+  group_by(employer_type, sex) %>%
+  summarize(
+    n = n(),
+    rate = mean(has_outcome),
+    se = sqrt(rate * (1 - rate) / n),
+    .groups = "drop"
+  ) %>%
+  mutate(label = paste0(scales::percent(rate, accuracy = 0.1),
+                        "\nn = ", n))
+
+fig3 <- ggplot(fig3_data, aes(x = sex, y = rate, fill = sex)) +
+  geom_col(width = 0.6) +
+  geom_errorbar(aes(ymin = rate - se, ymax = rate + se),
+                width = 0.15) +
+  geom_text(aes(y = rate + se, label = label),
+            vjust = -0.4, size = 3.5) +
+  facet_wrap(~ employer_type) +
+  scale_y_continuous(labels = scales::label_percent(),
+                     expand = expansion(mult = c(0, 0.25))) +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "Men earn above $50K more often across all three employer types",
+    subtitle = "Excludes 293 people classified as Other",
+    x = "Sex",
+    y = "Percentage earning above $50K",
+    caption = "Error bars show one standard error."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
 show_plot(fig3)
 
-## ---- fig4 ----
-# Optional: a fourth figure, if your questions need it.
-fig4 <- NULL
-show_plot(fig4)
-
 ## ---- fig_before ----
-# Before and after (task 4): the earlier version of one of your figures
-# (your GP13 version counts). The report shows it beside the final one.
-fig_before <- NULL
+# Earlier version of Figure 2 without the 40-hour reference line.
+fig_before <- ggplot(fig2_data, aes(x = hours_per_week, y = label)) +
+  geom_boxplot(fill = "steelblue") +
+  labs(
+    title = "Median workweeks are near 40 hours for most education levels",
+    x = "Hours worked per week",
+    y = "Education level"
+  ) +
+  theme_minimal()
+
 show_plot(fig_before)
 
 ## ---- color-checks ----
 # The color check for every colored figure (the report shows it).
-for (name in c("fig1", "fig2", "fig3", "fig4")) {
+for (name in c("fig1", "fig2", "fig3")) {
   if (length(plotted_colors(get(name))) >= 2) {
     cat("\n", name, ": ", sep = "")
     print(color_check(get(name)))

@@ -1,7 +1,7 @@
 ---
 # WRITE: What is this about, and who made it? (a title that names your topic)
-title: "WRITE: your title"
-author: "Your Name"
+title: "Income and Working Hours by Sex, Education, and Employer Type"
+author: "Dawson Raynes"
 format:
   revealjs:
     embed-resources: true
@@ -53,68 +53,83 @@ knitr::read_chunk("scripts/cp_fairness.R")
 #|   - fig1
 #|   - fig2
 #|   - fig3
-#|   - fig4
-#|   - pathb
 ```
 
 ## Question(s)
 
 <!-- Your questions, naming the outcome and the groups compared. -->
 
-WRITE: your questions.
+1. How does the percentage of those who earn above $50K differ between women and men?
+2. How do weekly working hours differ across education levels?
+3. Within each type of employer (private, self-employed, government), how does the share of women and of men earning over $50K compare?
 
 ## Data
 
-<!-- Where it's from, what one row is, how many rows, what you made or
-filtered. -->
+- Adult dataset (1994) from the UCI Machine Learning Repository, accessed through Fairlearn.
+- Each row represents one person.
+- `r scales::comma(nrow(fairness))` rows before and `r scales::comma(nrow(prepared))` rows after data preparation.
+- Created a Boolean income variable, reordered education levels, and grouped employer types.
+- Excluded 293 people from Figure 3 due to missing work classifications or working without pay.
 
-WRITE: where the data are from and what one row is. My file has
-`r scales::comma(nrow(fairness))` rows; after my data moves,
-`r scales::comma(nrow(prepared))`.
-
-## WRITE: finding 1 headline
-
-<!-- State the finding in one sentence as this slide's heading, then the
-figure. -->
+## Men earn above $50K more often than women
 
 ```{r}
 #| label: finding-1
 #| ref.label: fig1
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "A bar chart showing that 30.4% of men and 10.9% of women earn above $50K, with standard error bars and sample sizes."
 ```
 
-## WRITE: finding 2 headline
+## Median workweeks are near 40 hours for most education levels
 
 ```{r}
 #| label: finding-2
 #| ref.label: fig2
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Horizontal boxplots comparing weekly working hours across education levels, with most medians near the dashed 40-hour reference line."
 ```
 
-## WRITE: finding 3 headline
-
-<!-- Two questions? You can remove this slide. -->
+## Men earn above $50K more often across all three employer types
 
 ```{r}
 #| label: finding-3
 #| ref.label: fig3
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three panels comparing income rates between women and men within each employer type, with men having higher rates in all three panels."
 ```
+
+## Government employees have the largest income rate gap
+
+```{r}
+#| label: finding-4
+#| ref.label: fig3
+#| fig-alt: "Faceted bar charts showing that the largest difference in income rates between women and men occurs among government employees."
+```
+
+The difference is approximately 24.3 percentage points.
+
+## Private employees have the lowest income rates for both sexes
+
+```{r}
+#| label: finding-5
+#| ref.label: fig3
+#| fig-alt: "Faceted bar charts showing that private employees have the lowest percentages earning above $50K for both women and men."
+```
+
+Around 10% of women and 28.1% of men working for private employers earn above $50K.
 
 ## What it shows, and its limits
 
-<!-- Differences, not causes; small groups; what the data can't tell us. -->
-
-- WRITE: what the figures show (differences, not causes).
-- WRITE: which groups are small (their n), and what the data can't tell us.
+- Income rates differ between women and men across all three employer types.
+- Most education levels have similar median weekly working hours.
+- Some groups are relatively small, such as preschool (n = 6) and self-employed women (n = 101).
+- The data is from 1994 and may not represent current conditions.
+- The data shows differences between groups, not what causes them.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the audience.
+Comparing income rates across employer types shows that the differences between women and men are not limited to one type of employment. Comparing working hours across education levels also shows that higher education does not necessarily correspond to longer workweeks.
 
 ## Sources and AI use
 
-<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
+- Becker, B., & Kohavi, R. (1996). *Adult* [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20
+- Fairlearn. (n.d.). *fairlearn.datasets.fetch_adult*. https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html
 
-- WRITE: data citation (APA), and any new package (Path B).
-- WRITE: "AI use: I used [tool] to [what for]." or "AI use: none."
+AI use: None
