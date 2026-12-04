@@ -40,6 +40,14 @@ Provenance of the data, small groups (fewer than 30 rows; see your dataset card)
 
 APA references: the dataset, Fairlearn, and any other sources you used.
 
+Every mapping has a scale: Module 13, session 1 [Lecture slides]. Blackboard.
+
+Many small plots, one comparison: Module 13, session 2 [Lecture slides]. Blackboard.
+
+Graphical excellence and integrity: Module 14, session 1 [Lecture slides]. Blackboard.
+
+From a good plot to a good presentation: Module 14, session 2 [Lecture slides]. Blackboard.
+
 ## 8. AI-use statement
 
 State whether and how you used AI tools, following the course policy.

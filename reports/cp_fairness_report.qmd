@@ -186,6 +186,14 @@ Becker, B., & Kohavi, R. (1996). *Adult* [Data set]. UCI Machine Learning Reposi
 
 Fairlearn. (n.d.). *fairlearn.datasets.fetch_adult*. https://fairlearn.org/main/api_reference/generated/fairlearn.datasets.fetch_adult.html
 
+Every mapping has a scale: Module 13, session 1 [Lecture slides]. Blackboard.
+
+Many small plots, one comparison: Module 13, session 2 [Lecture slides]. Blackboard.
+
+Graphical excellence and integrity: Module 14, session 1 [Lecture slides]. Blackboard.
+
+From a good plot to a good presentation: Module 14, session 2 [Lecture slides]. Blackboard.
+
 ## Acknowledgements
 
 None.
